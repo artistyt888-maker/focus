@@ -15,6 +15,7 @@ jobs:
           cd concentrate
           python3 ../src/setup.py ../src
           flutter pub add file_picker:^8.0.0 image_picker:^1.1.0 light:^4.0.0 notification_listener_service:^0.3.4 path_provider pdfx:^2.9.0 screen_brightness:^2.0.0 shared_preferences
+                    find "${PUB_CACHE:-$HOME/.pub-cache}" -path '*/android/build.gradle*' -exec sed -i -E 's/(compileSdk(Version)?)([ =]+)[0-9]+/\1\336/' {} +
           flutter build apk --release
       - uses: actions/upload-artifact@v4
         with: {name: concentrate-apk, path: concentrate/build/app/outputs/flutter-apk/app-release.apk}
